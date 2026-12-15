@@ -147,8 +147,22 @@ window.E = (function () {
     stage.appendChild(ov);
     SFX.item();
     await wait(2400);
+    // voa até o centro do quadrado certo, encolhendo até caber inteiro nele
+    const img = ov.querySelector(".item-card img");
+    const slotAlvo = document.querySelector(`.slot[data-id="${id}"]`);
+    if (img && slotAlvo) {
+      const k = stage.getBoundingClientRect().width / 1920;
+      const a = img.getBoundingClientRect(), b = slotAlvo.getBoundingClientRect();
+      const esc = Math.min((b.width - 16) / a.width, (b.height - 16) / a.height);
+      const dx = (b.left + b.width / 2 - (a.left + a.width / 2)) / k;
+      const dy = (b.top + b.height / 2 - (a.top + a.height / 2)) / k;
+      img.style.animation = "none";
+      img.style.transition = "transform .7s ease-in";
+      img.style.transformOrigin = "50% 50%";
+      requestAnimationFrame(() => { img.style.transform = `translate(${dx}px, ${dy}px) scale(${esc})`; });
+    }
     ov.classList.add("voar");
-    await wait(700);
+    await wait(750);
     ov.remove();
     estado.kit.push(id);
     renderKit();

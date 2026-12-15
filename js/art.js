@@ -126,11 +126,9 @@ window.ART = {
       deco += `<g transform="translate(1630 380) skewY(-12)"><rect width="170" height="200" fill="#ff4fd8" rx="6"/>
         <text x="85" y="120" text-anchor="middle" font-size="90">🎶</text></g>`;
     } else if (tema === "boteco") {
-      deco += `<g transform="translate(110 330) skewY(12)"><rect width="190" height="250" fill="#fff8e1" rx="6" stroke="#5c2c0b" stroke-width="6"/>
-        <text x="95" y="50" text-anchor="middle" font-family="Press Start 2P" font-size="16" fill="#b71c1c">CARDÁPIO</text>
-        <text x="95" y="100" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="22" fill="#333">Pastel .. 8</text>
-        <text x="95" y="140" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="22" fill="#333">Coxinha .. 7</text>
-        <text x="95" y="180" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="22" fill="#333">Tadeu .. ???</text></g>`;
+      deco += `<g transform="translate(110 340) skewY(12)"><rect width="190" height="190" rx="18" fill="#1a0b05" stroke="#ff7043" stroke-width="6"/>
+        <text x="95" y="88" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="40" fill="#ffcc80" stroke="#ff7043" stroke-width="1.5">BAR</text>
+        <text x="95" y="140" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="26" fill="#ffcc80">aberto</text></g>`;
       deco += `<g transform="translate(1620 340) skewY(-12)"><rect width="180" height="180" fill="#2e7d32" rx="90"/>
         <text x="90" y="118" text-anchor="middle" font-size="90">🍺</text></g>`;
       for (let i = 0; i < 5; i++) deco += `<line x1="${L + 150 + i * 230}" y1="${TOP - 60}" x2="${L + 150 + i * 230}" y2="${TOP + 40}" stroke="#222" stroke-width="3"/><circle cx="${L + 150 + i * 230}" cy="${TOP + 52}" r="16" fill="#ffe082" class="lampada"/>`;
