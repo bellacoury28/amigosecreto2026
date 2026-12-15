@@ -1,7 +1,7 @@
 /* Desenhos em SVG (originais) */
 window.ART = {
   gnomo(opts = {}) {
-    const saco = opts.saco !== false;
+    const saco = opts.saco === true;
     const tonto = !!opts.tonto;
     const ukulele = opts.ukulele !== false;
     return `<svg class="gnomo-svg" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
@@ -118,9 +118,11 @@ window.ART = {
       }
       deco += `<path d="M${L} ${TOP + 10} Q 960 ${TOP + 60} ${R} ${TOP + 10}" stroke="#222" stroke-width="3" fill="none"/>`;
       deco += `<g transform="translate(120 360) skewY(12)"><rect width="170" height="230" fill="#ffd54f" rx="6"/>
-        <text x="85" y="70" text-anchor="middle" font-family="Press Start 2P" font-size="20" fill="#3b1d5e">HOJE</text>
-        <text x="85" y="125" text-anchor="middle" font-family="Press Start 2P" font-size="20" fill="#d81b60">PAGODE</text>
-        <text x="85" y="185" text-anchor="middle" font-size="44">🪇</text></g>`;
+        <text x="85" y="40" text-anchor="middle" font-family="Press Start 2P" font-size="16" fill="#3b1d5e">HOJE</text>
+        <text x="85" y="82" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="30" fill="#d81b60">MAIS</text>
+        <text x="85" y="114" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="30" fill="#d81b60">QUE</text>
+        <text x="85" y="146" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="30" fill="#d81b60">NOSSO</text>
+        <text x="85" y="200" text-anchor="middle" font-size="44">🪇</text></g>`;
       deco += `<g transform="translate(1630 380) skewY(-12)"><rect width="170" height="200" fill="#ff4fd8" rx="6"/>
         <text x="85" y="120" text-anchor="middle" font-size="90">🎶</text></g>`;
     } else if (tema === "boteco") {

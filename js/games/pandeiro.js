@@ -205,7 +205,7 @@ GAMES.pandeiro = function (panel) {
       const pct = notas.length ? acertos / notas.length : 1;
       if (pct >= C.acertoMinimo) {
         SFX.bigWin();
-        intro.innerHTML = `<h2 class="verde">TOCOU DEMAIS!</h2><p class="pd-grande">${Math.round(pct * 100)}% de acerto · ${pontos} pontos</p><p>O pagode aprovou. Pode entrar pro grupo.</p><div id="pd-intro-btn"></div>`;
+        intro.innerHTML = `<h2 class="verde">TOCOU DEMAIS!</h2><p class="pd-grande">${Math.round(pct * 100)}% de acerto · ${pontos} pontos</p><p>O Mais que Nosso aprovou. Tá contratada pro próximo evento!</p><div id="pd-intro-btn"></div>`;
         await E.botao($("#pd-intro-btn"), "CONTINUAR");
         fim(true);
       } else {

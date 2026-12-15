@@ -10,18 +10,18 @@ window.CONFIG = {
 
   // Produtos do kit. Cada sala (1 a 3) devolve um.
   kit: [
-    { id: "batom",   nome: "Batom Líquido",   img: "assets/kit/batom.webp" },
-    { id: "esponja", nome: "Esponja Boca Rosa", img: "assets/kit/esponja.webp" },
-    { id: "mascara", nome: "Máscara de Cílios", img: "assets/kit/mascara.webp" }
+    { id: "batom",   nome: "Batom Líquido",   img: "assets/kit/batom-recorte.webp" },
+    { id: "esponja", nome: "Esponja Boca Rosa", img: "assets/kit/esponja-recorte.webp" },
+    { id: "mascara", nome: "Máscara de Cílios", img: "assets/kit/mascara-recorte.webp" }
   ],
 
   pessoas: {
     // Se a imagem não existir, o jogo desenha um rosto provisório.
-    pedro: "assets/pessoas/pedro.webp",
-    tadeu: "assets/pessoas/tadeu.webp",
+    pedro: "assets/pessoas/pedro-recorte.webp",
+    tadeu: "assets/pessoas/tadeu-recorte.webp",
     tadeuAudio: "assets/audio/tadeu.mp3",   // opcional
     mike: "assets/pessoas/mike.webp",
-    rafaDora: "assets/pessoas/rafa-dora.webp"
+    rafaDora: "assets/pessoas/rafa-dora-recorte.webp"
   },
 
   // ---------- SALA 1: Guitar Hero de Pandeiro ----------
@@ -59,15 +59,7 @@ window.CONFIG = {
       { emoji: "📦", nome: "caixa" },
       { emoji: "👟", nome: "tênis" }
     ],
-    nadaAqui: [
-      "Só um boleto vencido.",
-      "Um ticket VR com R$ 2,37.",
-      "Migalha de pão de queijo.",
-      "Nada... por enquanto.",
-      "Um crachá esquecido.",
-      "Um post-it escrito 'reunião 14h'.",
-      "Hmm... parece seguro."
-    ]
+    nadaAqui: ["Tente de novo"]
   },
 
   // ---------- SALA 4: Onde está o gnomo ----------
@@ -80,7 +72,7 @@ window.CONFIG = {
     { simbolos: ["🎤", "PANDEIRO", "🎸"], certa: 1,
       pista: "A porta certa é a do instrumento que você acabou de tocar." },
     { simbolos: ["🥤", "🕶️", "🧢"], certa: 2,
-      pista: "O Tadeu nunca sai de casa sem o boné." },
+      pista: "O Tadeu nunca sai de casa sem esse item." },
     { simbolos: ["🕷️", "🐭", "BARATA"], certa: 2,
       pista: "Siga a Malditinha. Ela sempre sabe o caminho." }
   ],

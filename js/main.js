@@ -8,8 +8,9 @@
       ovo: [1700, 930, 0.45, 25],
       intro: [
         { quem: "gnomo", texto: "Hihihi! Bem-vinda à minha primeira sala!" },
+        { quem: "gnomo", texto: "Hoje tem show do MAIS QUE NOSSO e o pandeirista sumiu..." },
         { quem: "gnomo", texto: "Aqui só passa quem sabe tocar pagode de verdade." },
-        { quem: "gnomo", texto: "Pega o pandeiro e toca P do Pecado. Se errar, o grupo não te chama pro próximo evento!" }
+        { quem: "gnomo", texto: "Pega o pandeiro e toca P do Pecado. Se errar, o Mais que Nosso não te chama pro próximo evento!" }
       ] },
     { n: 2, titulo: "Onde está o Tadeu?", tema: "boteco", jogo: "tadeu", item: "esponja",
       ovo: [260, 960, 0.4, -30],
@@ -75,7 +76,7 @@
             resolve(p);
           } else {
             atras.className = "porta-atras parede";
-            atras.innerHTML = `<div class="mini-gnomo">${ART.gnomo({ saco: false, ukulele: true })}</div>`;
+            atras.innerHTML = `<div class="mini-gnomo">${ART.gnomo()}</div>`;
             p.classList.add("aberta");
             await wait(400);
             SFX.giggle();
@@ -117,12 +118,13 @@
         <div class="estrelas-fundo"></div>
         <div class="titulo-logo">
           <div class="titulo-sub">UM ESCAPE ROOM PARA ${NOME.toUpperCase()}</div>
-          <h1>CADÊ<br>MEU KIT?</h1>
+          <h1>CADÊ MEU KIT?</h1>
         </div>
         <div class="titulo-gnomo">${ART.gnomo()}</div>
         <div class="titulo-press" id="press">CLIQUE PARA COMEÇAR</div>
         <div class="titulo-rodape">© 2026 GNOMO ENTERTAINMENT · 1 JOGADORA</div>
       </div>`;
+    E.notasUkulele(screen.querySelector(".titulo-gnomo"));
     await E.fadeIn(600);
     await new Promise((res) => {
       const go = () => { removeEventListener("keydown", go); E.stage.removeEventListener("click", go); res(); };
@@ -149,7 +151,7 @@
       <div class="historia">
         <div class="holofote"></div>
         <div class="pedestal">
-          ${CONFIG.kit.map((p, i) => `<div class="kit-card" style="animation-delay:${0.3 + i * 0.25}s"><img src="${p.img}" alt=""><span>${p.nome}</span></div>`).join("")}
+          ${CONFIG.kit.map((p, i) => `<div class="kit-item" style="animation-delay:${0.3 + i * 0.25}s"><img src="${p.img}" alt="${p.nome}" style="animation-delay:${i * 0.4}s"></div>`).join("")}
         </div>
         <div class="historia-gnomo">${ART.gnomo()}</div>
       </div>`;
@@ -165,13 +167,15 @@
     SFX.ukulele();
     await wait(1100);
     SFX.giggle();
-    screen.querySelectorAll(".kit-card").forEach((c, i) => setTimeout(() => c.classList.add("roubado"), i * 150));
+    screen.querySelectorAll(".kit-item").forEach((c, i) => setTimeout(() => c.classList.add("roubado"), i * 150));
     await wait(900);
+    const pararNotas = E.notasUkulele(g, 300);
     await say([
       { quem: "gnomo", texto: "HIHIHI! Esse kit agora é MEU!" },
       { quem: "gnomo", texto: "Se quiser de volta, vai ter que atravessar as minhas 4 salas." },
       { quem: "gnomo", texto: "Cada sala tem um desafio e três portas. Só uma é a certa. Boa sorte, Rafinha!" }
     ]);
+    pararNotas();
     g.classList.add("sai");
     SFX.ukulele();
     await wait(900);
@@ -254,15 +258,16 @@
         <canvas id="confete" width="1920" height="1080"></canvas>
         <div class="final-titulo">VOCÊ ESCAPOU!</div>
         <div class="final-kit">
-          ${CONFIG.kit.map((p, i) => `<div class="kit-card grande" style="animation-delay:${0.4 + i * 0.35}s"><img src="${p.img}" alt=""><span>${p.nome}</span></div>`).join("")}
+          ${CONFIG.kit.map((p, i) => `<div class="kit-item no-fim" style="animation-delay:${0.4 + i * 0.35}s"><img src="${p.img}" alt="${p.nome}" style="animation-delay:${i * 0.4}s"></div>`).join("")}
         </div>
         <div class="final-texto">Feliz Natal, ${NOME}! 🎄<br>Seu kit Boca Rosa de verdade está esperando por você.</div>
         <div class="final-stats">⏱ ${min} min · 🪳 Malditinhas escondidas achadas: ${E.estado.malditinhas}/3</div>
         <div class="final-ass">${CONFIG.assinatura}</div>
-        <div class="final-gnomo">${ART.gnomo({ saco: false })}</div>
+        <div class="final-gnomo">${ART.gnomo()}</div>
       </div>`;
     await E.fadeIn(800);
     SFX.bigWin();
+    E.notasUkulele(screen.querySelector(".final-gnomo"));
     confete(screen.querySelector("#confete"));
   }
 

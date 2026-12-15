@@ -46,7 +46,7 @@ window.E = (function () {
   /* ---------- diálogo estilo videogame ---------- */
   const dlg = $("#dialogo"), dlgTexto = $("#dialogo-texto"), dlgNome = $("#dialogo-nome"), dlgRet = $("#dialogo-retrato");
   const retratos = {
-    gnomo: () => ART.gnomo({ saco: false }),
+    gnomo: () => ART.gnomo(),
     mike: () => `<img src="${CONFIG.pessoas.mike}" alt="">`,
     narrador: () => `<div class="retrato-narrador">★</div>`
   };
@@ -142,7 +142,7 @@ window.E = (function () {
     const p = CONFIG.kit.find((k) => k.id === id);
     const ov = el("div", "item-overlay", `
       <div class="item-brilho"></div>
-      <div class="item-card"><img src="${p.img}" alt=""><div class="item-nome">${p.nome}</div></div>
+      <div class="item-card"><img src="${p.img}" alt="${p.nome}"></div>
       <div class="item-titulo">VOCÊ RECUPEROU!</div>`);
     stage.appendChild(ov);
     SFX.item();
@@ -187,8 +187,24 @@ window.E = (function () {
     return b;
   }
 
+  // notas musicais saindo do ukulele de um gnomo parado
+  function notasUkulele(gnomoEl, intervalo = 380) {
+    const h = setInterval(() => {
+      if (!gnomoEl.isConnected) return clearInterval(h);
+      const n = el("div", "nota-uku", pick(["♪", "♫", "♬", "♩"]));
+      n.style.left = rand(52, 66) + "%";
+      n.style.top = rand(60, 68) + "%";
+      n.style.setProperty("--dx", rand(40, 140) + "px");
+      n.style.setProperty("--rot", rand(-25, 35) + "deg");
+      n.style.color = pick(["#fff", "#ffd54f", "#ff8ad8", "#4dd0e1"]);
+      gnomoEl.appendChild(n);
+      setTimeout(() => n.remove(), 1600);
+    }, intervalo);
+    return () => clearInterval(h);
+  }
+
   const params = new URLSearchParams(location.search);
 
   return { $, el, wait, rand, pick, img, say, fadeOut, fadeIn, toast, hud, hideHud, ganharItem, botao,
-           esconderMalditinha, estado, stage, screen, params, atalhoVencer: null };
+           esconderMalditinha, notasUkulele, estado, stage, screen, params, atalhoVencer: null };
 })();

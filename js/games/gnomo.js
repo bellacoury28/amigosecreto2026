@@ -36,7 +36,7 @@ GAMES.gnomo = function (cena) {
       return { ...s, k, h, el };
     });
 
-    const gn = E.el("div", "gn-gnomo", ART.gnomo({ saco: true }));
+    const gn = E.el("div", "gn-gnomo", ART.gnomo());
     camada.appendChild(gn);
 
     let acertos = 0, acabou = false, raf = 0;
@@ -150,7 +150,7 @@ GAMES.gnomo = function (cena) {
       E.atalhoVencer = null;
       cancelAnimationFrame(raf);
       SFX.bigWin();
-      gn.innerHTML = ART.gnomo({ saco: true, tonto: true });
+      gn.innerHTML = ART.gnomo({ tonto: true });
       st.fase = "pego"; st.afunda = 0; st.x = 960; st.y = 740;
       gn.classList.add("pego");
       aplicar();
