@@ -6,7 +6,7 @@
 window.CONFIG = {
   jogadora: "Rafa",
   // Aparece na tela final. Ex.: "Com carinho, Bella"
-  assinatura: "Com carinho, seu amigo secreto",
+  assinatura: "Com carinho, Isa",
 
   // Produtos do kit. Cada sala (1 a 3) devolve um.
   kit: [
