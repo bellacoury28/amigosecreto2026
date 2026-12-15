@@ -111,14 +111,14 @@ body { font-family: var(--texto); color: #fff; user-select: none; -webkit-user-s
 .historia { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #3b1d5e, #0b0614 70%); overflow: hidden; }
 .holofote { position: absolute; left: 50%; top: -100px; width: 1100px; height: 900px; transform: translateX(-50%);
   background: radial-gradient(ellipse at 50% 100%, #fff3 0%, transparent 60%); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
-.pedestal { position: absolute; top: 120px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 110px; }
+.pedestal { position: absolute; top: 120px; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; gap: 80px; }
 .kit-card { width: 300px; background: #fff; border-radius: 22px; padding: 14px 14px 20px; text-align: center; color: #3b1d5e;
   box-shadow: 0 0 50px rgba(255, 138, 216, .6), 0 18px 0 #0004; animation: aparecer .6s backwards cubic-bezier(.3,1.6,.6,1); transition: 1s cubic-bezier(.6,-0.4,.7,.6); }
 .kit-card img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
 .kit-card span { font: 900 28px var(--texto); }
 @keyframes aparecer { from { transform: scale(0) rotate(-10deg); opacity: 0; } }
-.kit-item { height: 560px; display: flex; align-items: center; justify-content: center; animation: aparecer .6s backwards cubic-bezier(.3,1.6,.6,1); transition: 1s cubic-bezier(.6,-0.4,.7,.6); }
-.kit-item img { max-height: 100%; max-width: 420px; display: block; animation: flutuar 2.4s ease-in-out infinite;
+.kit-item { height: 560px; display: flex; align-items: flex-end; justify-content: center; animation: aparecer .6s backwards cubic-bezier(.3,1.6,.6,1); transition: 1s cubic-bezier(.6,-0.4,.7,.6); }
+.kit-item img { max-height: 100%; max-width: 420px; width: auto; display: block; animation: flutuar 2.4s ease-in-out infinite;
   filter: drop-shadow(0 0 30px rgba(255, 138, 216, .55)) drop-shadow(0 30px 30px #0008); }
 .kit-item.no-fim { height: 540px; }
 .kit-item.roubado { transform: translate(900px, 200px) scale(.1) rotate(80deg); opacity: 0; }
@@ -329,7 +329,7 @@ body { font-family: var(--texto); color: #fff; user-select: none; -webkit-user-s
 .final { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #7c3aed, #2a0a4a 55%, #0b0614); text-align: center; overflow: hidden; }
 #confete { position: absolute; inset: 0; pointer-events: none; }
 .final-titulo { margin-top: 50px; font: 72px var(--pixel); color: var(--amarelo); text-shadow: 6px 6px 0 var(--rosa), 12px 12px 0 #000; animation: flutuar 2s infinite; }
-.final-kit { display: flex; justify-content: center; align-items: center; gap: 110px; margin-top: 30px; }
+.final-kit { display: flex; justify-content: center; align-items: flex-end; gap: 80px; margin-top: 30px; }
 .kit-card.grande { width: 320px; }
 .final-texto { margin-top: 20px; font: 900 44px/1.3 var(--texto); }
 .final-stats { margin-top: 14px; font: 800 28px var(--texto); color: #fffb; }

@@ -151,7 +151,7 @@
       <div class="historia">
         <div class="holofote"></div>
         <div class="pedestal">
-          ${CONFIG.kit.map((p, i) => `<div class="kit-item" style="animation-delay:${0.3 + i * 0.25}s"><img src="${p.img}" alt="${p.nome}" style="animation-delay:${i * 0.4}s"></div>`).join("")}
+          ${CONFIG.kit.map((p, i) => `<div class="kit-item" style="animation-delay:${0.3 + i * 0.25}s"><img src="${p.img}" alt="${p.nome}" style="height:${(p.escala || 1) * 100}%; animation-delay:${i * 0.4}s"></div>`).join("")}
         </div>
         <div class="historia-gnomo">${ART.gnomo()}</div>
       </div>`;
@@ -258,7 +258,7 @@
         <canvas id="confete" width="1920" height="1080"></canvas>
         <div class="final-titulo">VOCÊ ESCAPOU!</div>
         <div class="final-kit">
-          ${CONFIG.kit.map((p, i) => `<div class="kit-item no-fim" style="animation-delay:${0.4 + i * 0.35}s"><img src="${p.img}" alt="${p.nome}" style="animation-delay:${i * 0.4}s"></div>`).join("")}
+          ${CONFIG.kit.map((p, i) => `<div class="kit-item no-fim" style="animation-delay:${0.4 + i * 0.35}s"><img src="${p.img}" alt="${p.nome}" style="height:${(p.escala || 1) * 100}%; animation-delay:${i * 0.4}s"></div>`).join("")}
         </div>
         <div class="final-texto">Feliz Natal, ${NOME}! 🎄<br>Seu kit Boca Rosa de verdade está esperando por você.</div>
         <div class="final-stats">⏱ ${min} min · 🪳 Malditinhas escondidas achadas: ${E.estado.malditinhas}/3</div>

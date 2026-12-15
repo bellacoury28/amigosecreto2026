@@ -10,9 +10,9 @@ window.CONFIG = {
 
   // Produtos do kit. Cada sala (1 a 3) devolve um.
   kit: [
-    { id: "batom",   nome: "Batom Líquido",   img: "assets/kit/batom-recorte.webp" },
-    { id: "esponja", nome: "Esponja Boca Rosa", img: "assets/kit/esponja-recorte.webp" },
-    { id: "mascara", nome: "Máscara de Cílios", img: "assets/kit/mascara-recorte.webp" }
+    { id: "batom",   nome: "Batom Líquido",   img: "assets/kit/batom-recorte.webp", escala: 0.74 },
+    { id: "esponja", nome: "Esponja Boca Rosa", img: "assets/kit/esponja-recorte.webp", escala: 0.44 },
+    { id: "mascara", nome: "Máscara de Cílios", img: "assets/kit/mascara-recorte.webp", escala: 1 }
   ],
 
   pessoas: {
